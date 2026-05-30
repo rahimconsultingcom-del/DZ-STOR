@@ -441,13 +441,27 @@ document.getElementById('submit-order').addEventListener('click', () => {
   btn.disabled = true;
   gsap.to(btn, {scale:.97, duration:.1, yoyo:true, repeat:1});
 
-  setTimeout(() => {
+ fetch('https://formspree.io/f/xwvzjeoq', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      name: document.getElementById('f-fname').value + ' ' + document.getElementById('f-lname').value,
+      phone: document.getElementById('f-phone').value,
+      wilaya: document.getElementById('f-wilaya').value,
+      municipality: document.getElementById('f-baladia').value,
+      delivery: document.querySelector('input[name="delivery"]:checked').value,
+      address: document.getElementById('f-address').value || 'Pickup Point',
+      quantity: document.getElementById('f-qty').value,
+      total: document.getElementById('ot-value').textContent,
+      color: selectedVariant
+    })
+  }).then(() => {
     btn.innerHTML = '<span>✅ Confirm Order</span>';
     btn.disabled = false;
     closeOrderPopup();
     resetForm();
     showToast();
-  }, 1500);
+  });
 });
 
 function resetForm() {
